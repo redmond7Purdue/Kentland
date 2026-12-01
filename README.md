@@ -19,5 +19,6 @@ with example_ are demonstrations of model use.
 - example_density.py (demonstration of a density distribution simulation)
 - example_iteration.py (demonstration of varying a parameter, simulating
   multiple density distributions, and comparing error)
+- example_resolution.py (demonstration of different resolution and area for the same density distrobution)
 - README.md (this document)
 - requirements.txt (external Python packages required for this model)

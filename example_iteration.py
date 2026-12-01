@@ -58,14 +58,7 @@ for i in range(5):
 
     #Calculate gravity
     Kentland.newGravity(density_world, layer_name = f'Model_{i}')
-    """print(Kentland.surface[f'Model_{i}'])
-    Kentland.displaySurface(
-        f'Model_{i}',
-        is_abs = False,
-        grav_range = [-3.0, 3.0],
-        surface_title = 'Simulated',
-        mask = True
-        )"""
+
 
 #Calculate error
 i = 0
@@ -86,7 +79,7 @@ for test_dense in test_densities:
 #Plot error
 fig, ax = pyplot.subplots(1, 1)
 ax.scatter(test_densities, test_err)
-ax.set_title('Error for Variations in Central Peak Density')
+ax.set_title('Example Sum Squared Error for Central Peak Density')
 ax.set_ylabel('SSE')
 ax.set_xlabel('Density of Central Peak ($kg/m^3$)')
 pyplot.show()

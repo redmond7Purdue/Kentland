@@ -61,11 +61,22 @@ Kentland.displaySurface(
     )
 
 #Calculate error
-sse = Kentland.newError(
-    ['ModeledAnomaly', '14-2 Residual'],
-    new_layer_name = 'SSE',
+#Subtract 74 (roughly median)
+#from 14th order surface for better error comparison
+Kentland.surface['PolyAnomaly14'] -= 74
+Kentland.newError(
+    ['ModeledAnomaly', 'PolyAnomaly14'],
+    new_layer_name = 'Error Between Simulated and 14th Order Surface',
     mask_sum = True
     )
-print(sse)
+sse = Kentland.newError(
+    ['ModeledAnomaly', '14-2 Residual'],
+    new_layer_name = 'Error Between Simulated and 14th - 2nd Residual Surface',
+    mask_sum = True
+    )
+print(f'14-2 Residual SSE = {sse}')
 
-Kentland.displayError('SSE', mask = True)
+Kentland.displayError('Error Between Simulated and 14th Order Surface',
+                      mask = True)
+Kentland.displayError('Error Between Simulated and 14th - 2nd Residual Surface',
+                      mask = True)
